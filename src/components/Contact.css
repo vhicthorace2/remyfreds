@@ -1,0 +1,135 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+
+.contact__glow {
+  position: absolute;
+  bottom: -260px;
+  left: -140px;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(225, 29, 42, 0.22), transparent 65%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.contact__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.contact__email {
+  display: inline-block;
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  color: var(--white-pure);
+  border-bottom: 2px solid var(--accent-10);
+  padding-bottom: 0.3rem;
+  transition: color var(--transition);
+}
+
+.contact__email:hover {
+  color: var(--accent-10);
+}
+
+.contact__socials {
+  list-style: none;
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.contact__socials a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  transition: padding var(--transition), color var(--transition);
+}
+
+.contact__socials a:hover {
+  padding-left: 0.6rem;
+  color: var(--accent-10);
+}
+
+.contact__handle {
+  color: var(--white-faint);
+  font-size: 0.85rem;
+}
+
+/* ---- form (30% white surface) ---- */
+.contact__form {
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.contact__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact__field label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a4a4a;
+}
+
+.contact__field input,
+.contact__field textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  border-radius: var(--radius-sm);
+  background: var(--white-pure);
+  color: var(--black);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: vertical;
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: #9a9a9a;
+}
+
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+  border-color: var(--accent-10);
+  box-shadow: 0 0 0 3px rgba(225, 29, 42, 0.15);
+}
+
+.contact__submit {
+  justify-content: center;
+  width: 100%;
+}
+
+.contact__success {
+  font-size: 0.88rem;
+  color: var(--red-deep);
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
+}

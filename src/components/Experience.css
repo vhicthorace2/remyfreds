@@ -1,0 +1,142 @@
+.experience__head {
+  max-width: 42rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.experience__layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent-10);
+  box-shadow: 0 0 0 4px rgba(225, 29, 42, 0.15);
+}
+
+.timeline__period {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.timeline__role {
+  font-size: 1.2rem;
+  margin: 0.4rem 0 0.15rem;
+  color: var(--white-pure);
+}
+
+.timeline__org {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.timeline__desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+  max-width: 52ch;
+}
+
+.experience__side {
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  position: sticky;
+  top: 96px;
+}
+
+.experience__side-title {
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+  color: var(--white-pure);
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chips li {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--black-soft);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--white-muted);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.chips li:hover {
+  border-color: var(--accent-10);
+  color: var(--text-primary);
+}
+
+.experience__highlight {
+  margin-top: 1.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.experience__highlight-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--accent-10);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.experience__highlight p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .experience__layout {
+    grid-template-columns: 1fr;
+  }
+  .experience__side {
+    position: static;
+  }
+}

@@ -1,0 +1,230 @@
+/* ============================================================
+   RemyFreds Portfolio — Global Theme
+   Color system (60 / 30 / 10 rule):
+     60%  BLACK  #0a0a0a  -> dominant background / canvas
+     30%  WHITE  #f5f5f5  -> secondary: text, cards, sections
+     10%  RED    #e11d2a  -> accent: CTAs, highlights, details
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* --- Core palette --- */
+  --black: #0a0a0a;
+  --black-soft: #121212;
+  --black-card: #171717;
+  --white: #f5f5f5;
+  --white-pure: #ffffff;
+  --white-muted: #b4b4b4;
+  --white-faint: #747474;
+  --red: #e11d2a;
+  --red-bright: #ff2d3d;
+  --red-deep: #a30f1a;
+
+  /* --- Semantic tokens (60/30/10) --- */
+  --bg-60: var(--black);
+  --surface-30: var(--white);
+  --accent-10: var(--red);
+
+  --text-primary: var(--white);
+  --text-secondary: var(--white-muted);
+  --border: rgba(245, 245, 245, 0.12);
+  --border-strong: rgba(245, 245, 245, 0.24);
+
+  /* --- Type --- */
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* --- Layout --- */
+  --max-width: 1160px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background: var(--bg-60);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white-pure);
+}
+
+/* ---------- Shared layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section {
+  padding: var(--section-y) 0;
+  position: relative;
+}
+
+/* 30% white surface block used sparingly against the black canvas */
+.section--light {
+  background: var(--white);
+  color: var(--black);
+}
+
+.section--light .eyebrow {
+  color: var(--red-deep);
+}
+
+.section--light .section__sub {
+  color: #4a4a4a;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--accent-10);
+}
+
+.section__title {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  max-width: 22ch;
+}
+
+.section__sub {
+  color: var(--text-secondary);
+  max-width: 58ch;
+  margin-top: 1rem;
+  font-size: 1.02rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  transition: transform var(--transition), background var(--transition),
+    box-shadow var(--transition), color var(--transition);
+  border: 1px solid transparent;
+}
+
+.btn--primary {
+  background: var(--accent-10);
+  color: var(--white-pure);
+  box-shadow: 0 10px 30px -12px rgba(225, 29, 42, 0.9);
+}
+
+.btn--primary:hover {
+  background: var(--red-bright);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent-10);
+  color: var(--accent-10);
+  transform: translateY(-2px);
+}
+
+.section--light .btn--ghost {
+  border-color: rgba(10, 10, 10, 0.25);
+  color: var(--black);
+}
+
+.section--light .btn--ghost:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

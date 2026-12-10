@@ -1,0 +1,85 @@
+.services__head {
+  max-width: 42rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.service {
+  position: relative;
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition),
+    background var(--transition);
+}
+
+/* 10% red accent — thin top line appears on hover */
+.service::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--accent-10);
+  transition: width 320ms ease;
+}
+
+.service:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--black-soft);
+}
+
+.service:hover::before {
+  width: 100%;
+}
+
+.service__index {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-10);
+  letter-spacing: 0.1em;
+}
+
+.service__title {
+  font-size: 1.3rem;
+  margin: 0.75rem 0 0.6rem;
+  color: var(--white-pure);
+}
+
+.service__desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.service__points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.service__points li {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--white-muted);
+}
+
+@media (max-width: 720px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}
